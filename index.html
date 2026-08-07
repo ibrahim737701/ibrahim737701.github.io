@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StyleVerse AI Platform — product mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14171C; --ink2:#1D222A; --ink3:#272D37;
+  --slate:#4A515C; --mist:#8F96A0; --faint:#B9BEC6;
+  --paper:#FFFFFF; --bone:#F5F3EF; --bone2:#EDEAE4; --rule:#E2DFD9;
+  --signal:#D04A02; --signal-soft:#FBEDE5;
+  --amber:#E39A05; --amber-soft:#FDF3DE;
+  --teal:#0F6F73; --teal-soft:#E4F0F0;
+  --crimson:#A32B1F; --crimson-soft:#F9E9E7;
+  --green:#2E7D5B;
+  --ui:'Archivo',system-ui,sans-serif;
+  --ed:'Instrument Serif',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--ui);background:var(--bone2);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:14px}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px;border-radius:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- shell ---------- */
+.app{display:grid;grid-template-columns:212px 1fr;height:100vh;overflow:hidden}
+.rail{background:var(--ink);color:#fff;display:flex;flex-direction:column;padding:20px 0 0}
+.brand{padding:0 20px 26px}
+.brand b{display:block;font-size:13px;letter-spacing:.16em;font-weight:700}
+.brand span{display:block;font-size:10px;letter-spacing:.2em;color:var(--mist);margin-top:4px}
+.navlab{font-size:9.5px;letter-spacing:.18em;color:#5D6672;padding:0 20px 9px;font-weight:600}
+.nav{display:flex;flex-direction:column;gap:1px}
+.nav button{display:flex;gap:11px;align-items:center;padding:11px 20px;text-align:left;color:#A7AEB8;font-size:13px;transition:.16s;width:100%;border-left:3px solid transparent}
+.nav button:hover{color:#fff;background:#1C2129}
+.nav button .g{width:15px;height:15px;flex:none;opacity:.75}
+.nav button.on{color:#fff;background:#1C2129;border-left-color:var(--signal)}
+.nav button.on .g{opacity:1}
+.nav small{display:block;font-size:10px;color:#697280;margin-top:1px}
+.railfoot{margin-top:auto;padding:16px 20px 18px;border-top:1px solid #262C35}
+.railfoot p{font-size:10px;color:#697280;line-height:1.6}
+.spine{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.sp{display:flex;align-items:center;gap:7px;font-size:10.5px;color:#8992A0}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--green);flex:none;animation:pulse 2.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+.main{overflow-y:auto;background:var(--paper);position:relative}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding:13px 30px;display:flex;align-items:center;gap:16px}
+.topbar.dark{background:rgba(20,23,28,.94);border-bottom-color:#2A313A}
+.tt{font-size:15px;font-weight:600}
+.topbar.dark .tt{color:#fff}
+.persona{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--slate);background:var(--bone);border:1px solid var(--rule);padding:4px 10px;border-radius:20px}
+.topbar.dark .persona{background:#232932;border-color:#333B45;color:#A7AEB8}
+.persona i{width:16px;height:16px;border-radius:50%;background:var(--signal);color:#fff;font-style:normal;font-size:8px;display:grid;place-items:center;font-weight:700}
+.spacer{flex:1}
+.chip{font-size:10.5px;letter-spacing:.06em;padding:4px 9px;border-radius:3px;background:var(--bone);color:var(--slate);font-family:var(--mono)}
+.topbar.dark .chip{background:#232932;color:#8992A0}
+
+/* feed strip */
+.feeds{display:flex;gap:0;border-bottom:1px solid var(--rule);background:var(--bone);padding:0 30px;overflow-x:auto}
+.feeds.dark{background:#191D24;border-bottom-color:#2A313A}
+.feed{display:flex;align-items:center;gap:6px;padding:7px 14px 7px 0;margin-right:14px;font-size:10.5px;color:var(--slate);white-space:nowrap;font-family:var(--mono)}
+.feeds.dark .feed{color:#7E8794}
+.feed b{font-weight:500;color:var(--ink)}
+.feeds.dark .feed b{color:#C6CCD4}
+
+/* brief strip */
+.brief{border-bottom:1px solid var(--rule);background:#fff;padding:16px 30px 17px;display:grid;grid-template-columns:1fr 640px;gap:34px;align-items:start}
+@media(max-width:1140px){.brief{grid-template-columns:1fr;gap:16px}}
+.brief.dark{background:#12151A;border-bottom-color:#262C35}
+.brief.off{display:none}
+.brieflab{font-size:9px;letter-spacing:.18em;color:var(--mist);font-weight:600;margin-bottom:7px}
+.brief.dark .brieflab{color:#5D6672}
+.briefmain{font-size:14.5px;line-height:1.55;color:var(--ink);max-width:560px}
+.brief.dark .briefmain{color:#D6DBE1}
+.briefmain b{font-weight:600;box-shadow:inset 0 -0.55em 0 var(--signal-soft)}
+.brief.dark .briefmain b{box-shadow:inset 0 -0.55em 0 rgba(208,74,2,.28);color:#fff}
+.briefcols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:620px){.briefcols{grid-template-columns:1fr;gap:12px}}
+.bcol{border-left:1px solid var(--rule);padding-left:14px}
+.brief.dark .bcol{border-left-color:#2A313A}
+.bcol .h{font-size:9px;letter-spacing:.14em;color:var(--mist);font-weight:600;margin-bottom:6px}
+.brief.dark .bcol .h{color:#5D6672}
+.bcol p{font-size:11.5px;line-height:1.6;color:var(--slate)}
+.brief.dark .bcol p{color:#8992A0}
+.bcol .fig{font-family:var(--mono);font-size:16px;font-weight:600;color:var(--signal);letter-spacing:-.01em;display:block;margin-bottom:3px}
+.notesbtn{display:flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.04em;color:var(--slate);border:1px solid var(--rule);padding:4px 10px;border-radius:20px;transition:.15s}
+.notesbtn:hover{border-color:var(--mist)}
+.topbar.dark .notesbtn{border-color:#333B45;color:#8992A0}
+.notesbtn i{width:6px;height:6px;border-radius:50%;background:var(--signal);font-style:normal}
+.notesbtn.off i{background:var(--faint)}
+
+.view{display:none}
+.view.on{display:block}
+.pad{padding:24px 30px 44px}
+
+/* ================= 1. TREND RADAR ================= */
+#v-trend{background:var(--ink);min-height:100%}
+.tr-head{padding:26px 30px 18px;border-bottom:1px solid #262C35}
+.tr-head h1{font-family:var(--ed);font-size:38px;font-weight:400;color:#fff;line-height:1.05;letter-spacing:-.01em}
+.tr-head h1 em{color:var(--signal);font-style:italic}
+.tr-head p{color:#7E8794;font-size:12.5px;margin-top:8px;max-width:640px;line-height:1.6}
+.tr-filters{display:flex;gap:7px;margin-top:16px;flex-wrap:wrap}
+.fbtn{font-size:11px;padding:5px 12px;border-radius:20px;border:1px solid #333B45;color:#8992A0;transition:.16s}
+.fbtn:hover{border-color:#4B5563;color:#C6CCD4}
+.fbtn.on{background:#fff;color:var(--ink);border-color:#fff;font-weight:500}
+
+.tr-body{display:grid;grid-template-columns:1fr 348px;gap:0}
+@media(max-width:1180px){.tr-body{grid-template-columns:1fr}}
+.tr-grid{padding:22px 26px 44px;display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:14px;align-content:start}
+.tcard{background:#1B2028;border:1px solid #272D37;border-radius:6px;padding:15px;cursor:pointer;transition:.18s;text-align:left;position:relative;overflow:hidden}
+.tcard:hover{border-color:#3D4653;transform:translateY(-2px)}
+.tcard.on{border-color:var(--signal);background:#20242C}
+.tcard .sw{height:38px;border-radius:3px;margin-bottom:12px}
+.tcard h3{font-family:var(--ed);font-size:20px;font-weight:400;color:#fff;line-height:1.15;margin-bottom:9px}
+.vel{display:flex;align-items:center;gap:6px;margin-bottom:11px}
+.veltag{font-size:9px;letter-spacing:.1em;padding:2.5px 7px;border-radius:2px;font-weight:600}
+.rising{background:rgba(46,125,91,.18);color:#5FBF92}
+.peaking{background:rgba(227,154,5,.18);color:#F0B846}
+.fading{background:rgba(163,43,31,.2);color:#E08578}
+.velnum{font-family:var(--mono);font-size:11px;color:#8992A0}
+.spark{display:block;margin-bottom:11px}
+.srcs{display:flex;gap:4px;flex-wrap:wrap}
+.src{font-size:9.5px;font-family:var(--mono);color:#7E8794;background:#232932;padding:2.5px 6px;border-radius:2px}
+
+.tr-side{border-left:1px solid #262C35;padding:22px 24px 44px;position:sticky;top:0;align-self:start}
+.tr-side .lab{font-size:9.5px;letter-spacing:.16em;color:#697280;font-weight:600;margin-bottom:12px}
+.tr-side h2{font-family:var(--ed);font-size:29px;color:#fff;font-weight:400;line-height:1.1;margin-bottom:6px}
+.tr-side .sub{color:#8992A0;font-size:12px;line-height:1.6;margin-bottom:20px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#262C35;border:1px solid #262C35;border-radius:5px;overflow:hidden;margin-bottom:20px}
+.metric{background:#1B2028;padding:12px 13px}
+.metric b{display:block;font-family:var(--mono);font-size:19px;color:#fff;font-weight:500}
+.metric span{display:block;font-size:9.5px;color:#697280;margin-top:3px;letter-spacing:.05em}
+.palette{display:flex;gap:5px;margin-bottom:20px}
+.palette div{flex:1;height:34px;border-radius:3px}
+.evrow{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid #232932;font-size:11.5px;color:#A7AEB8}
+.evrow b{font-family:var(--mono);color:#fff;font-weight:500}
+.barwrap{height:3px;background:#262C35;border-radius:2px;margin-top:5px;overflow:hidden}
+.barwrap i{display:block;height:100%;background:var(--signal);border-radius:2px}
+.cta{display:block;width:100%;margin-top:22px;padding:11px;background:var(--signal);color:#fff;border-radius:4px;font-size:12.5px;font-weight:600;text-align:center;transition:.16s}
+.cta:hover{background:#B64002}
+.cta.ghost{background:none;border:1px solid #3D4653;color:#C6CCD4;margin-top:8px}
+.cta.ghost:hover{border-color:#5B6675;background:#1F242C}
+.guard{margin-top:18px;padding:11px 12px;background:rgba(15,111,115,.12);border:1px solid rgba(15,111,115,.35);border-radius:4px;font-size:10.5px;color:#68B4B7;line-height:1.6}
+
+/* ================= 2. DEMAND SENSE ================= */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:5px;overflow:hidden;margin-bottom:22px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;padding:14px 16px}
+.kpi .k{font-size:10px;letter-spacing:.1em;color:var(--mist);font-weight:600;margin-bottom:7px}
+.kpi .v{font-family:var(--mono);font-size:25px;font-weight:500;letter-spacing:-.02em}
+.kpi .d{font-size:11px;margin-top:4px;font-family:var(--mono)}
+.up{color:var(--green)}.down{color:var(--crimson)}.flat{color:var(--mist)}
+
+.ds-grid{display:grid;grid-template-columns:1fr 372px;gap:22px;align-items:start}
+@media(max-width:1240px){.ds-grid{grid-template-columns:1fr}}
+.panel{border:1px solid var(--rule);border-radius:5px;overflow:hidden;background:#fff}
+.phead{display:flex;align-items:center;gap:10px;padding:11px 15px;border-bottom:1px solid var(--rule);background:var(--bone)}
+.phead h3{font-size:12px;font-weight:600;letter-spacing:.03em}
+.phead .n{font-family:var(--mono);font-size:10.5px;color:var(--mist);margin-left:auto}
+
+table{width:100%;border-collapse:collapse}
+th{font-size:9.5px;letter-spacing:.1em;color:var(--mist);font-weight:600;text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);background:#FBFAF8}
+td{padding:9px 12px;border-bottom:1px solid #F0EEEA;font-size:12px;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+.num{font-family:var(--mono);text-align:right;font-size:11.5px}
+.sku{font-family:var(--mono);font-size:10.5px;color:var(--slate)}
+.pill{display:inline-block;font-size:9.5px;padding:2px 7px;border-radius:2px;font-weight:600;letter-spacing:.04em}
+.p-hi{background:var(--teal-soft);color:var(--teal)}
+.p-md{background:var(--amber-soft);color:#96660A}
+.p-lo{background:var(--crimson-soft);color:var(--crimson)}
+.conf{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.confbar{width:34px;height:4px;background:var(--bone2);border-radius:2px;overflow:hidden}
+.confbar i{display:block;height:100%;background:var(--teal)}
+tr.expandable{cursor:pointer}
+tr.expandable:hover td{background:#FBFAF8}
+tr.reason td{background:var(--bone);padding:0}
+.reasonbox{padding:11px 14px 13px;font-size:11.5px;color:var(--slate);line-height:1.65;border-left:3px solid var(--signal)}
+.reasonbox b{color:var(--ink);font-weight:600}
+
+/* warnings feed */
+.warn{padding:14px 15px;border-bottom:1px solid var(--rule);transition:.2s}
+.warn:last-child{border-bottom:none}
+.warn.done{opacity:.45}
+.wtop{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.wsev{font-size:9px;letter-spacing:.1em;font-weight:700;padding:2.5px 7px;border-radius:2px}
+.sev-act{background:var(--crimson-soft);color:var(--crimson)}
+.sev-watch{background:var(--amber-soft);color:#96660A}
+.sev-opp{background:var(--teal-soft);color:var(--teal)}
+.wtime{font-family:var(--mono);font-size:10px;color:var(--faint);margin-left:auto}
+.warn h4{font-size:13px;font-weight:600;margin-bottom:6px;line-height:1.35}
+.warn .why{font-size:11.5px;color:var(--slate);line-height:1.65;margin-bottom:9px}
+.warn .why em{font-style:normal;background:var(--signal-soft);color:#8E3402;padding:0 3px;border-radius:2px}
+.wact{display:flex;gap:6px;align-items:center}
+.wbtn{font-size:11px;padding:5.5px 12px;border-radius:3px;font-weight:600;transition:.15s}
+.wbtn.acc{background:var(--ink);color:#fff}
+.wbtn.acc:hover{background:#2B323C}
+.wbtn.ov{border:1px solid var(--rule);color:var(--slate)}
+.wbtn.ov:hover{border-color:var(--mist)}
+.wstate{font-size:11px;font-family:var(--mono);color:var(--green)}
+.wconf{font-family:var(--mono);font-size:10.5px;color:var(--mist);margin-left:auto}
+
+/* ================= 3. STORE COPILOT ================= */
+#v-store .pad{background:var(--bone2);min-height:100%}
+.sc-wrap{display:grid;grid-template-columns:1fr 340px 1fr;gap:26px;align-items:start;max-width:1180px;margin:0 auto}
+@media(max-width:1000px){.sc-wrap{grid-template-columns:1fr;max-width:400px}}
+.phone{background:var(--ink);border-radius:32px;padding:9px;box-shadow:0 20px 50px rgba(20,23,28,.22);position:relative}
+.notch{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:78px;height:5px;background:#333B45;border-radius:4px;z-index:3}
+.screen{background:#fff;border-radius:25px;overflow:hidden;height:640px;display:flex;flex-direction:column}
+.sbar{display:flex;justify-content:space-between;padding:13px 18px 8px;font-size:10.5px;font-family:var(--mono);color:var(--mist)}
+.schead{padding:4px 18px 14px;border-bottom:1px solid var(--rule)}
+.schead .who{font-size:11px;color:var(--mist)}
+.schead .st{font-size:17px;font-weight:600;margin-top:2px}
+.scbody{flex:1;overflow-y:auto;padding:16px 18px 22px}
+.ask{display:flex;align-items:center;gap:10px;border:1.5px solid var(--ink);border-radius:12px;padding:14px 15px;margin-bottom:16px}
+.ask span{font-size:15px;color:var(--mist);flex:1}
+.mic{width:34px;height:34px;border-radius:50%;background:var(--signal);display:grid;place-items:center;flex:none}
+.qbtns{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.qb{font-size:12.5px;padding:9px 13px;border:1px solid var(--rule);border-radius:9px;color:var(--slate);font-weight:500}
+.qb.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ans{border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.ansTop{padding:16px;background:var(--teal-soft);border-bottom:1px solid var(--rule)}
+.ansTop .big{font-size:27px;font-weight:700;color:var(--teal);line-height:1.1}
+.ansTop .sm{font-size:12.5px;color:var(--slate);margin-top:4px}
+.sizes{display:flex;gap:7px;padding:14px 16px;flex-wrap:wrap}
+.sz{width:46px;height:46px;border-radius:9px;border:1.5px solid var(--rule);display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--slate);position:relative}
+.sz.has{border-color:var(--teal);color:var(--teal);background:var(--teal-soft)}
+.sz.none{color:var(--faint);background:var(--bone);border-style:dashed}
+.sz small{position:absolute;bottom:4px;font-size:8.5px;font-weight:500;font-family:var(--mono)}
+.near{padding:0 16px 16px}
+.nrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #F0EEEA;font-size:13px}
+.nrow b{font-weight:600}
+.nrow .dist{font-size:11px;color:var(--mist);margin-left:auto;font-family:var(--mono)}
+.bigbtn{display:block;width:100%;padding:15px;border-radius:12px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;text-align:center;margin-bottom:9px}
+.bigbtn.alt{background:var(--signal)}
+.bigbtn.ghost{background:#fff;border:1.5px solid var(--rule);color:var(--ink)}
+.custcard{border:1px solid var(--rule);border-radius:12px;padding:15px;margin-bottom:16px}
+.custtop{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--bone2);display:grid;place-items:center;font-weight:700;color:var(--slate);font-size:15px}
+.custtop b{display:block;font-size:15px}
+.custtop small{display:block;font-size:11px;color:var(--mist);margin-top:1px}
+.consent{font-size:9.5px;color:var(--teal);background:var(--teal-soft);padding:3px 7px;border-radius:3px;font-weight:600;margin-left:auto}
+.crow{display:flex;justify-content:space-between;padding:7px 0;font-size:12.5px;border-top:1px solid #F0EEEA}
+.crow span{color:var(--mist)}
+.crow b{font-weight:600}
+.hint{background:var(--signal-soft);border-radius:9px;padding:12px 13px;font-size:12.5px;color:#8E3402;line-height:1.55;margin-bottom:16px}
+.hint b{display:block;font-size:10px;letter-spacing:.1em;margin-bottom:4px;color:var(--signal)}
+
+.notes{display:flex;flex-direction:column;gap:16px;padding-top:20px}
+.note{position:relative;padding-left:16px}
+.note::before{content:"";position:absolute;left:0;top:5px;width:6px;height:6px;border-radius:50%;background:var(--signal)}
+.note b{display:block;font-size:11.5px;font-weight:600;margin-bottom:4px}
+.note p{font-size:11.5px;color:var(--slate);line-height:1.65}
+.noteslab{font-size:9.5px;letter-spacing:.16em;color:var(--mist);font-weight:600;margin-bottom:2px}
+
+/* ================= 4. BRAND STUDIO ================= */
+.bs-grid{display:grid;grid-template-columns:400px 1fr;gap:22px;align-items:start}
+@media(max-width:1150px){.bs-grid{grid-template-columns:1fr}}
+.seg{padding:15px;border-bottom:1px solid var(--rule);cursor:pointer;transition:.16s;text-align:left;width:100%;display:block}
+.seg:last-child{border-bottom:none}
+.seg:hover{background:#FBFAF8}
+.seg.on{background:var(--signal-soft)}
+.segtop{display:flex;align-items:baseline;gap:9px;margin-bottom:7px}
+.segn{font-family:var(--mono);font-size:17px;font-weight:600;letter-spacing:-.01em}
+.segval{font-family:var(--mono);font-size:11px;color:var(--teal);margin-left:auto;font-weight:600}
+.seg p{font-size:12px;color:var(--slate);line-height:1.6;margin-bottom:9px}
+.flow{display:flex;align-items:center;gap:7px;font-size:10px;font-family:var(--mono);color:var(--mist)}
+.fb{padding:2.5px 7px;border-radius:2px;background:var(--bone2);color:var(--slate)}
+.arrow{color:var(--signal);font-weight:700}
+
+.concept{border:1px solid var(--rule);border-radius:5px;padding:16px;margin-bottom:18px;background:#FBFAF8}
+.clab{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.clab span{font-size:9.5px;letter-spacing:.13em;color:var(--mist);font-weight:600}
+.lock{font-size:9.5px;background:var(--ink);color:#fff;padding:2.5px 7px;border-radius:2px;font-weight:600;letter-spacing:.04em}
+.concept h3{font-family:var(--ed);font-size:23px;font-weight:400;line-height:1.2;margin-bottom:8px}
+.concept p{font-size:12.5px;color:var(--slate);line-height:1.65}
+.voice{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule);display:flex;gap:6px;flex-wrap:wrap}
+.vt{font-size:10.5px;font-family:var(--mono);background:#fff;border:1px solid var(--rule);padding:3px 8px;border-radius:2px;color:var(--slate)}
+
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px}
+.vcard{border:1px solid var(--rule);border-radius:5px;overflow:hidden;background:#fff;transition:.16s}
+.vcard:hover{border-color:var(--mist)}
+.vprev{height:78px;display:flex;align-items:flex-end;padding:11px;position:relative}
+.vprev .ov{font-family:var(--ed);font-size:15px;color:#fff;line-height:1.15;text-shadow:0 1px 8px rgba(0,0,0,.35);position:relative;z-index:2}
+.vmeta{padding:10px 11px}
+.vmeta .ch{font-size:11px;font-weight:600;margin-bottom:3px}
+.vmeta .dt{font-size:10px;color:var(--mist);font-family:var(--mono)}
+.vstat{display:inline-block;margin-top:7px;font-size:9px;letter-spacing:.06em;padding:2px 6px;border-radius:2px;font-weight:600}
+.s-app{background:var(--teal-soft);color:var(--teal)}
+.s-rev{background:var(--amber-soft);color:#96660A}
+.s-hum{background:var(--ink);color:#fff}
+.genbar{display:flex;align-items:center;gap:12px;padding:12px 15px;background:var(--ink);border-radius:5px;margin-bottom:16px;color:#fff}
+.genbar b{font-size:12.5px}
+.genbar span{font-size:11px;color:#A7AEB8}
+.genbar .go{margin-left:auto;background:var(--signal);padding:7px 15px;border-radius:3px;font-size:12px;font-weight:600}
+
+/* ============ MOBILE HEADER + TAB BAR (hidden on desktop) ============ */
+.mhdr,.tabbar,.sheetscrim,.briefmore,.sheetclose{display:none}
+
+/* ============ PHONE ============ */
+@media(max-width:760px){
+  body{font-size:15px}
+  .app{grid-template-columns:1fr;grid-template-rows:1fr;height:100dvh}
+  .rail{display:none}
+
+  .mhdr{display:flex;align-items:center;gap:10px;padding:12px 16px 11px;background:var(--ink);color:#fff;position:sticky;top:0;z-index:40}
+  .mhdr b{font-size:12px;letter-spacing:.15em;font-weight:700}
+  .mhdr .sp2{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:9.5px;color:#8992A0;font-family:var(--mono)}
+  .mhdr .sp2 i{width:5px;height:5px;border-radius:50%;background:var(--green);animation:pulse 2.6s infinite}
+
+  .main{padding-bottom:70px}
+  .topbar{padding:10px 16px;gap:9px;flex-wrap:wrap}
+  .tt{font-size:17px;font-weight:600;width:100%;order:-1}
+  .persona{font-size:10.5px;padding:3px 9px}
+  .chip{font-size:9.5px;padding:3px 7px}
+  .notesbtn{font-size:10px;padding:3px 9px;order:5}
+
+  /* brief: lead + try always, detail columns behind a toggle */
+  .brief{grid-template-columns:1fr;gap:0;padding:14px 16px 15px}
+  .briefmain{font-size:14px;max-width:none}
+  .briefcols{display:none;grid-template-columns:1fr;gap:0;margin-top:13px;padding-top:13px;border-top:1px solid var(--rule)}
+  .brief.dark .briefcols{border-top-color:#262C35}
+  .brief.more .briefcols{display:grid}
+  .bcol{border-left:none;border-top:1px solid var(--rule);padding:11px 0 0;margin-top:11px}
+  .bcol:first-child{border-top:none;padding-top:0;margin-top:0}
+  .brief.dark .bcol{border-top-color:#262C35}
+  .briefmore{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:11px;letter-spacing:.04em;color:var(--signal);font-weight:600}
+  .briefmore svg{transition:transform .2s}
+  .brief.more .briefmore svg{transform:rotate(180deg)}
+  .try{margin-top:13px;padding-top:13px;flex-direction:column;align-items:flex-start;gap:9px}
+  .try .tl{margin-right:0;margin-bottom:2px}
+  .tstep{margin-right:0;align-items:flex-start;font-size:12px;line-height:1.5}
+  .tstep i{margin-top:1px}
+
+  .feeds{padding:0 16px;-webkit-overflow-scrolling:touch}
+  .feed{font-size:10px;padding:6px 12px 6px 0;margin-right:10px}
+  .pad{padding:16px 16px 32px}
+
+  /* ---- bottom tab bar ---- */
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;bottom:0;left:0;right:0;z-index:60;
+    background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--rule);
+    padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 8px;color:var(--mist);font-size:9.5px;letter-spacing:.02em;font-weight:600}
+  .tabbar button svg{width:19px;height:19px}
+  .tabbar button.on{color:var(--signal)}
+
+  /* ---- TREND RADAR: grid + bottom sheet ---- */
+  .tr-head{padding:20px 16px 16px}
+  .tr-head h1{font-size:28px}
+  .tr-head p{font-size:13px}
+  .tr-filters{gap:6px;margin-top:14px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+  .fbtn{white-space:nowrap;flex:none;font-size:12px;padding:6px 13px}
+  .tr-body{grid-template-columns:1fr}
+  .tr-grid{padding:16px 16px 28px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px}
+  .tcard{padding:12px}
+  .tcard .sw{height:30px;margin-bottom:10px}
+  .tcard h3{font-size:17px}
+  .tcard .srcs .src:nth-child(n+3){display:none}
+
+  .tr-side{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:80;background:#191D24;border-left:none;
+    border-top:1px solid #333B45;border-radius:16px 16px 0 0;max-height:82dvh;overflow-y:auto;
+    padding:8px 20px 30px;transform:translateY(101%);transition:transform .28s cubic-bezier(.32,.72,0,1);
+    box-shadow:0 -14px 44px rgba(0,0,0,.5)}
+  .tr-side.open{transform:translateY(0)}
+  .tr-side::before{content:"";display:block;width:38px;height:4px;border-radius:3px;background:#3D4653;margin:0 auto 16px}
+  .sheetclose{display:block;position:absolute;top:14px;right:16px;width:28px;height:28px;border-radius:50%;
+    background:#272D37;color:#A7AEB8;font-size:16px;line-height:1}
+  .sheetscrim{display:block;position:fixed;inset:0;background:rgba(10,12,15,.6);z-index:79;opacity:0;pointer-events:none;transition:opacity .25s}
+  .sheetscrim.on{opacity:1;pointer-events:auto}
+
+  /* ---- DEMAND SENSE: table becomes cards ---- */
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi{padding:12px 13px}
+  .kpi .v{font-size:22px}
+  .ds-grid{grid-template-columns:1fr;gap:16px}
+  .phead{padding:10px 13px;flex-wrap:wrap;gap:5px}
+  .phead .n{font-size:9.5px;width:100%;margin-left:0}
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr.expandable{border-bottom:1px solid var(--rule);padding:12px 13px;position:relative}
+  tr.expandable td{border:none;padding:0;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px}
+  tr.expandable td:first-child{display:block;margin-bottom:9px;padding-right:78px}
+  tr.expandable td:not(:first-child)::before{content:attr(data-label);font-size:10px;letter-spacing:.09em;color:var(--mist);font-weight:600}
+  tr.expandable td:not(:first-child){padding:4px 0;border-top:1px solid #F4F2EF}
+  tr.expandable td:last-child{position:absolute;top:12px;right:13px;border:none;padding:0;width:auto}
+  tr.expandable td.num{justify-content:space-between}
+  .conf{justify-content:flex-end}
+  tr.reason td{padding:0 13px 13px}
+  .reasonbox{font-size:12.5px}
+  .warn{padding:14px 14px}
+  .warn h4{font-size:14px}
+  .warn .why{font-size:12.5px}
+  .wbtn{padding:8px 15px;font-size:12.5px}
+  .wconf{font-size:10px}
+
+  /* ---- STORE COPILOT: drop the frame, become the app ---- */
+  #v-store .pad{padding:0;background:#fff}
+  .sc-wrap{grid-template-columns:1fr;gap:0;max-width:none}
+  .phone{background:none;padding:0;box-shadow:none;border-radius:0}
+  .notch{display:none}
+  .screen{border-radius:0;height:auto;min-height:auto}
+  .sbar{display:none}
+  .schead{padding:16px 18px 14px}
+  .schead .st{font-size:20px}
+  .scbody{overflow:visible;padding:18px 18px 26px}
+  .ask{padding:15px 16px}
+  .ask span{font-size:16px}
+  .bigbtn{padding:16px;font-size:16px}
+  .sz{width:52px;height:52px;font-size:15px}
+  .notes{padding:22px 18px 30px;background:var(--bone2);border-top:1px solid var(--rule);gap:14px}
+  .phone{order:-1}
+
+  /* ---- BRAND STUDIO ---- */
+  .bs-grid{grid-template-columns:1fr;gap:16px}
+  .concept h3{font-size:21px}
+  .genbar{flex-wrap:wrap;gap:9px}
+  .genbar .go{margin-left:0;width:100%;text-align:center;padding:11px}
+  .vgrid{grid-template-columns:1fr 1fr;gap:10px}
+  .vprev{height:66px}
+  .segn{font-size:16px}
+}
+
+@media(max-width:380px){
+  .tr-grid{grid-template-columns:1fr}
+  .vgrid{grid-template-columns:1fr}
+  .kpis{grid-template-columns:1fr}
+}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ LEFT RAIL ============ -->
+  <aside class="rail">
+    <div class="brand"><b>STYLEVERSE</b><span>AI PLATFORM</span></div>
+    <div class="navlab">SURFACES</div>
+    <nav class="nav" id="nav">
+      <button data-v="trend" class="on">
+        <svg class="g" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.2"/><circle cx="8" cy="8" r="2.6"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6"/></svg>
+        <span>Trend Radar<small>Design</small></span>
+      </button>
+      <button data-v="demand">
+        <svg class="g" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12.5l3.4-4.2 2.8 2.2L14 3.5"/><path d="M2 14.2h12.4"/></svg>
+        <span>Demand Sense<small>Merchandising</small></span>
+      </button>
+      <button data-v="store">
+        <svg class="g" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="1.6" width="8" height="12.8" rx="1.6"/><path d="M7 12.6h2"/></svg>
+        <span>Store Copilot<small>Retail</small></span>
+      </button>
+      <button data-v="brand">
+        <svg class="g" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5.4" cy="5.4" r="3.4"/><circle cx="10.6" cy="10.6" r="3.4"/></svg>
+        <span>Brand Studio<small>Marketing</small></span>
+      </button>
+    </nav>
+    <div class="railfoot">
+      <div class="navlab" style="padding:0 0 9px">SIGNAL SPINE</div>
+      <div class="spine">
+        <div class="sp"><i class="dot"></i>Runway &amp; social</div>
+        <div class="sp"><i class="dot" style="animation-delay:.4s"></i>POS &amp; e-commerce</div>
+        <div class="sp"><i class="dot" style="animation-delay:.8s"></i>Loyalty &amp; fit history</div>
+        <div class="sp"><i class="dot" style="animation-delay:1.2s"></i>Weather &amp; local events</div>
+      </div>
+      <p>One shared data layer.<br>Four surfaces read from it.</p>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main" id="main">
+
+    <div class="mhdr">
+      <b>STYLEVERSE</b>
+      <span style="font-size:10px;color:#697280;letter-spacing:.16em">AI PLATFORM</span>
+      <span class="sp2"><i></i>SIGNAL SPINE LIVE</span>
+    </div>
+
+    <div class="topbar" id="topbar">
+      <div class="tt" id="tt">Trend Radar</div>
+      <div class="persona" id="persona"><i>D</i><span id="personaTxt">Aarav S. · Designer, SpeedStyle</span></div>
+      <div class="spacer"></div>
+      <button class="notesbtn" id="notesBtn"><i></i>Notes for reviewers</button>
+      <div class="chip" id="chip">SS26 · WEEK 32</div>
+    </div>
+
+    <div class="brief" id="brief"></div>
+    <div class="feeds" id="feeds"></div>
+
+    <!-- ---------- TREND RADAR ---------- -->
+    <section class="view on" id="v-trend">
+      <div class="tr-head">
+        <h1>What the world is wearing, <em>before the brief.</em></h1>
+        <p>Ranked by momentum across runway, social and competitor drops. Research is assembled for you. What you make of it is still yours.</p>
+        <div class="tr-filters">
+          <button class="fbtn on">All signals</button>
+          <button class="fbtn">Rising only</button>
+          <button class="fbtn">SpeedStyle</button>
+          <button class="fbtn">UrbanEdge</button>
+          <button class="fbtn">India · North</button>
+          <button class="fbtn">SS26 window</button>
+        </div>
+      </div>
+      <div class="tr-body">
+        <div class="tr-grid" id="trGrid"></div>
+        <aside class="tr-side" id="trSide"></aside>
+      </div>
+    </section>
+
+    <!-- ---------- DEMAND SENSE ---------- -->
+    <section class="view" id="v-demand">
+      <div class="pad">
+        <div class="kpis">
+          <div class="kpi"><div class="k">FORECAST ACCURACY</div><div class="v">68.2%</div><div class="d up">▲ 6.2 pts vs FY24 baseline</div></div>
+          <div class="kpi"><div class="k">UNSOLD INVENTORY</div><div class="v">22.4%</div><div class="d up">▼ 3.6 pts · target 17.8%</div></div>
+          <div class="kpi"><div class="k">MARKDOWN EXPOSURE</div><div class="v">₹312 Cr</div><div class="d up">▼ ₹68 Cr annualised</div></div>
+          <div class="kpi"><div class="k">PLANNER OVERRIDE RATE</div><div class="v">18%</div><div class="d flat">61% of overrides beat the model</div></div>
+        </div>
+
+        <div class="ds-grid">
+          <div>
+            <div class="panel" style="margin-bottom:22px">
+              <div class="phead"><h3>SKU forecast, week 32</h3><span style="font-size:11px;color:var(--slate)">SpeedStyle · North cluster</span><span class="n">Click a row for the reasoning</span></div>
+              <table>
+                <thead><tr>
+                  <th>Product</th><th style="text-align:right">Plan</th><th style="text-align:right">Forecast</th>
+                  <th style="text-align:right">Variance</th><th style="text-align:right">Confidence</th><th style="text-align:right">Action</th>
+                </tr></thead>
+                <tbody id="skuBody"></tbody>
+              </table>
+            </div>
+
+            <div class="panel">
+              <div class="phead"><h3>Forecast accuracy, rolling 12 weeks</h3><span class="n">model vs actual sell-through</span></div>
+              <div style="padding:18px 16px 14px">
+                <svg viewBox="0 0 620 130" style="width:100%;height:auto" role="img" aria-label="Forecast accuracy rising from 62 to 68 percent over twelve weeks">
+                  <line x1="0" y1="110" x2="620" y2="110" stroke="#E2DFD9"/>
+                  <line x1="0" y1="72" x2="620" y2="72" stroke="#F0EEEA"/>
+                  <line x1="0" y1="34" x2="620" y2="34" stroke="#F0EEEA"/>
+                  <text x="4" y="30" font-size="9" fill="#B9BEC6" font-family="IBM Plex Mono">75%</text>
+                  <text x="4" y="68" font-size="9" fill="#B9BEC6" font-family="IBM Plex Mono">68%</text>
+                  <text x="4" y="106" font-size="9" fill="#B9BEC6" font-family="IBM Plex Mono">60%</text>
+                  <path d="M46 101 L94 98 L142 94 L190 90 L238 86 L286 88 L334 80 L382 74 L430 70 L478 66 L526 63 L574 58"
+                        fill="none" stroke="#D04A02" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M46 101 L94 98 L142 94 L190 90 L238 86 L286 88 L334 80 L382 74 L430 70 L478 66 L526 63 L574 58 L574 110 L46 110 Z"
+                        fill="#D04A02" opacity="0.06"/>
+                  <circle cx="574" cy="58" r="4" fill="#D04A02"/>
+                  <text x="524" y="46" font-size="10" fill="#4A515C" font-family="IBM Plex Mono">68.2%</text>
+                  <line x1="46" y1="101" x2="574" y2="101" stroke="#8F96A0" stroke-width="1" stroke-dasharray="3 3"/>
+                  <text x="52" y="97" font-size="9" fill="#8F96A0" font-family="IBM Plex Mono">FY24 baseline 62%</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="phead"><h3>What needs your call</h3><span class="n" id="warnCount">4 open</span></div>
+            <div id="warnFeed"></div>
+            <div style="padding:12px 15px;background:var(--bone);border-top:1px solid var(--rule);font-size:11px;color:var(--slate);line-height:1.6">
+              Every decision is logged with its reasoning. Overrides are reviewed monthly against outcomes, which trains the model and settles arguments.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- STORE COPILOT ---------- -->
+    <section class="view" id="v-store">
+      <div class="pad">
+        <div class="sc-wrap">
+
+          <div class="notes">
+            <div class="noteslab">WHY IT LOOKS LIKE THIS</div>
+            <div class="note"><b>One question at a time</b><p>Four elements on screen, never more. The user is standing up, holding a customer's attention, with a 2.2 out of 5 digital skill baseline.</p></div>
+            <div class="note"><b>Voice comes first</b><p>Speaking keeps the associate facing the customer. A tablet makes them look down. That single difference is the whole design.</p></div>
+            <div class="note"><b>No jargon, no dashboards</b><p>No charts, no acronyms, no targets. Plain sentences and one obvious next action per screen.</p></div>
+            <div class="note"><b>Nothing measures the person</b><p>No individual performance tracking anywhere in the tool for the first twelve months. Committed in writing, and visible in the app's own privacy screen.</p></div>
+          </div>
+
+          <div class="phone">
+            <div class="notch"></div>
+            <div class="screen">
+              <div class="sbar"><span>9:41</span><span>Store 042 · online</span></div>
+              <div class="schead">
+                <div class="who">Good morning, Meera</div>
+                <div class="st">Ambience, Gurugram</div>
+              </div>
+              <div class="scbody" id="scBody"></div>
+            </div>
+          </div>
+
+          <div class="notes">
+            <div class="noteslab">WHAT IT REPLACES</div>
+            <div class="note"><b>The walk to the stockroom</b><p>Observed in-store: associates leave a live customer roughly every five minutes to check something a device already knows.</p></div>
+            <div class="note"><b>The lost sale</b><p>Out of stock used to mean a walkout. Now the associate places the online order on the spot, in the customer's size, to their address.</p></div>
+            <div class="note"><b>The blank slate</b><p>Every visit used to start from nothing. With consent, the advisor sees what fitted last time and what the customer looked at online this week.</p></div>
+            <div class="note"><b>The one-way street</b><p>Logging what actually fitted in store feeds the online size engine. Two hundred stores teaching e-commerce something no online-only rival can learn.</p></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- BRAND STUDIO ---------- -->
+    <section class="view" id="v-brand">
+      <div class="pad">
+        <div class="bs-grid">
+
+          <div class="panel">
+            <div class="phead"><h3>Audiences we found for you</h3><span class="n">not searched for</span></div>
+            <div id="segList"></div>
+            <div style="padding:12px 15px;background:var(--bone);border-top:1px solid var(--rule);font-size:11px;color:var(--slate);line-height:1.6">
+              These were surfaced from the shared customer view, not built by hand. Segment construction used to take a fortnight.
+            </div>
+          </div>
+
+          <div>
+            <div class="concept">
+              <div class="clab"><span>CAMPAIGN CONCEPT</span><span class="lock">WRITTEN BY A PERSON</span></div>
+              <h3 id="cTitle">The wardrobe that grew up with you</h3>
+              <p id="cBody">For customers who started with us at their first job and are now buying for boardrooms. One line, five years apart, same shoulder.</p>
+              <div class="voice">
+                <span class="vt">voice: warm, not nostalgic</span>
+                <span class="vt">no discount language</span>
+                <span class="vt">Maison Luxe register</span>
+                <span class="vt">EN · HI · TA</span>
+              </div>
+            </div>
+
+            <div class="genbar">
+              <div><b id="genTitle">32 executions from one concept</b><br><span id="genSub">4 channels × 3 languages × formats · brand voice locked</span></div>
+              <button class="go" id="genBtn">Generate variants</button>
+            </div>
+
+            <div class="vgrid" id="vGrid"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="sheetscrim" id="scrim"></div>
+
+  <nav class="tabbar" id="tabbar">
+    <button data-v="trend" class="on"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.2"/><circle cx="8" cy="8" r="2.6"/><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6"/></svg>Trends</button>
+    <button data-v="demand"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 12.5l3.4-4.2 2.8 2.2L14 3.5"/><path d="M2 14.2h12.4"/></svg>Demand</button>
+    <button data-v="store"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="1.6" width="8" height="12.8" rx="1.6"/><path d="M7 12.6h2"/></svg>Store</button>
+    <button data-v="brand"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="5.4" cy="5.4" r="3.4"/><circle cx="10.6" cy="10.6" r="3.4"/></svg>Studio</button>
+  </nav>
+</div>
+
+<script>
+/* ============ DATA ============ */
+const trends = [
+  {id:'t1',name:'Washed indigo utility',vel:'rising',mom:'+184%',peak:'peaks in 5 weeks',
+   sw:'linear-gradient(115deg,#2C4A6B,#4A6E92 45%,#8FA8BF)',
+   pal:['#22364D','#3D5F82','#7B99B5','#C6D2DD','#E8E3D6'],
+   src:['Copenhagen SS26','TikTok +212%','Competitor drop'],
+   spark:[8,10,9,13,17,22,29,38,49,61],
+   ev:[['Social mentions, 7 day','+212%',86],['Runway appearances','14 shows',62],['Competitor SKUs live','23',44],['Search volume, India','+96%',71]],
+   rel:'Strongest in North and West India. Weak in South.',
+   linked:'6 SKUs already in SS26 range'},
+  {id:'t2',name:'Sheer layering',vel:'peaking',mom:'+41%',peak:'at peak now',
+   sw:'linear-gradient(115deg,#D9CFC4,#EFE7DC 50%,#C9B7A6)',
+   pal:['#EFE7DC','#D9CFC4','#C0AB99','#9A8574','#6E5C4E'],
+   src:['Paris SS26','Instagram +58%','Editorial'],
+   spark:[14,22,34,48,62,74,81,84,83,80],
+   ev:[['Social mentions, 7 day','+58%',54],['Runway appearances','31 shows',88],['Competitor SKUs live','47',79],['Search volume, India','+22%',33]],
+   rel:'Metro-led.低 conversion outside tier 1.',
+   linked:'11 SKUs already in SS26 range'},
+  {id:'t3',name:'Terracotta knitwear',vel:'fading',mom:'−28%',peak:'past peak, 3 weeks',
+   sw:'linear-gradient(115deg,#B5643C,#D08A5E 50%,#E6B896)',
+   pal:['#8C4526','#B5643C','#D08A5E','#E6B896','#F2DFCC'],
+   src:['Milan AW25','Pinterest −18%','Carryover'],
+   spark:[62,71,78,80,74,66,55,46,38,33],
+   ev:[['Social mentions, 7 day','−18%',22],['Runway appearances','6 shows',26],['Competitor markdowns','31 SKUs',81],['Search volume, India','−34%',18]],
+   rel:'Declining across all regions. Markdown risk on carryover.',
+   linked:'19 SKUs in range · flagged to Demand Sense'},
+  {id:'t4',name:'Oversized tailoring',vel:'rising',mom:'+97%',peak:'peaks in 9 weeks',
+   sw:'linear-gradient(115deg,#3A3D42,#585C63 50%,#8A8F97)',
+   pal:['#232629','#3A3D42','#6A6F77','#A8ADB4','#DCDEE1'],
+   src:['New York SS26','LinkedIn +44%','Street'],
+   spark:[11,14,18,23,27,34,41,50,58,67],
+   ev:[['Social mentions, 7 day','+134%',77],['Runway appearances','22 shows',71],['Competitor SKUs live','18',38],['Search volume, India','+61%',58]],
+   rel:'Broad. Strongest signal in UrbanEdge demographic.',
+   linked:'2 SKUs in range · under-indexed'},
+  {id:'t5',name:'Crochet detailing',vel:'rising',mom:'+126%',peak:'peaks in 6 weeks',
+   sw:'linear-gradient(115deg,#C9A44C,#E0C177 50%,#F2E3BE)',
+   pal:['#9A7A2E','#C9A44C','#E0C177','#F2E3BE','#FAF3E2'],
+   src:['Copenhagen SS26','TikTok +168%','Resort'],
+   spark:[9,12,16,21,28,36,45,53,60,68],
+   ev:[['Social mentions, 7 day','+168%',82],['Runway appearances','17 shows',64],['Competitor SKUs live','9',24],['Search volume, India','+88%',67]],
+   rel:'South and West leading. Strong EcoWeave fit.',
+   linked:'0 SKUs in range · opportunity'},
+  {id:'t6',name:'Technical fleece',vel:'peaking',mom:'+18%',peak:'at peak now',
+   sw:'linear-gradient(115deg,#39544A,#557C6C 50%,#93B0A3)',
+   pal:['#233B33','#39544A','#6B8E7D','#A9C2B4','#DCE7E0'],
+   src:['Seoul AW25','YouTube +31%','Performance'],
+   spark:[31,42,54,63,71,77,80,81,80,78],
+   ev:[['Social mentions, 7 day','+31%',44],['Runway appearances','9 shows',36],['Competitor SKUs live','52',86],['Search volume, India','+14%',28]],
+   rel:'North India only. Seasonal window closing.',
+   linked:'8 SKUs in range'}
+];
+
+const skus = [
+  {id:'SPD-4471',n:'Cropped utility jacket, washed indigo',plan:'6,200',fc:'8,600',v:'+38.7%',vc:'up',c:74,act:['Raise buy','p-hi'],
+   why:'Search volume for washed indigo is up <em>180% week on week</em> and the nearest competitor drop sold out in four days. Trend Radar has this rising with a peak five weeks out, which lands inside your delivery window. Recommend raising the buy by 2,400 units and holding 600 back for reorder.'},
+  {id:'SPD-2208',n:'Ribbed knit midi, terracotta',plan:'9,400',fc:'6,100',v:'−35.1%',vc:'down',c:81,act:['Cut buy','p-lo'],
+   why:'Terracotta knitwear is <em>28% down</em> and past peak. Thirty-one competitor SKUs in the same shade are already on markdown. Recommend cutting the buy by 3,300 units and bringing markdown timing forward two weeks on existing stock.'},
+  {id:'URB-8815',n:'Relaxed wool blazer, charcoal',plan:'3,100',fc:'4,050',v:'+30.6%',vc:'up',c:69,act:['Raise buy','p-hi'],
+   why:'Oversized tailoring is up 97% and under-indexed in our range at only two SKUs. The signal is strongest in the UrbanEdge demographic, which matches this SKU exactly. Confidence is moderate because the runway signal is stronger than the search signal so far.'},
+  {id:'ECO-3390',n:'Linen shirt, natural',plan:'7,800',fc:'7,650',v:'−1.9%',vc:'flat',c:88,act:['Hold','p-md'],
+   why:'Stable. Sell-through is tracking within two points of plan. No external signal is moving against it. No action needed this cycle.'},
+  {id:'SPD-6702',n:'Crochet trim cami, sand',plan:'0',fc:'5,400',v:'new',vc:'up',c:61,act:['Open buy','p-hi'],
+   why:'We carry <em>no SKUs</em> against crochet detailing, which is up 126% with a six-week peak. Competitors have nine SKUs live. Confidence is lower because we have no historical baseline for this shape, so recommend a small-batch e-commerce exclusive test rather than a full buy.'},
+  {id:'THR-1140',n:'Everyday tee, 3-pack',plan:'24,000',fc:'22,100',v:'−7.9%',vc:'down',c:92,act:['Trim buy','p-md'],
+   why:'Value segment softening slightly against a discretionary spend dip in tier 2 cities. Small, steady, and not trend-driven. Recommend trimming 1,900 units rather than a larger cut.'}
+];
+
+const warnings = [
+  {sev:'ACT NOW',cls:'sev-act',t:'Delay week 6 knitwear replenishment, North cluster',
+   why:'Seven-day forecast is <em>6°C above seasonal norm</em> across Delhi NCR, Chandigarh and Jaipur. The same pattern in 2024 dropped knitwear sell-through 19 points in weeks 6 to 8.',
+   conf:'82% confidence',time:'14m ago'},
+  {sev:'ACT NOW',cls:'sev-act',t:'Bring EcoWeave linen markdown forward two weeks',
+   why:'Sell-through is <em>41% against a 62% plan</em> at week 5. Waiting for the scheduled review costs an estimated ₹2.4 Cr in additional depth.',
+   conf:'77% confidence',time:'1h ago'},
+  {sev:'OPPORTUNITY',cls:'sev-opp',t:'Open a crochet SKU before competitors saturate',
+   why:'Crochet detailing is up <em>126%</em> and we hold zero SKUs. Nine competitor SKUs are live. A six-week peak leaves room for a small-batch e-commerce test.',
+   conf:'61% confidence',time:'3h ago'},
+  {sev:'WATCH',cls:'sev-watch',t:'Reallocate 2,000 units of SPD-4471 from South to North',
+   why:'Washed indigo signal is <em>concentrated in North and West</em>. South stores are at 31% sell-through against 58% in North on the same allocation.',
+   conf:'70% confidence',time:'5h ago'}
+];
+
+const segments = [
+  {id:'s1',n:'140,200',lab:'buy EcoWeave basics, never outerwear',val:'₹11.2 Cr',
+   p:'Loyal to the brand, buying only one category for three years or more. Outerwear carries a 34% higher basket value.',
+   flow:['EcoWeave basics','EcoWeave outerwear'],
+   concept:{t:'You already made the harder choice',b:'For customers who chose sustainable basics and never went further. Same values, warmer layer.',voice:['voice: plain, not preachy','no discount language','EcoWeave register','EN · HI · TA']}},
+  {id:'s2',n:'89,400',lab:'UrbanEdge customers ready for Maison Luxe',val:'₹18.6 Cr',
+   p:'Crossed the spend threshold where luxury becomes plausible. Average basket up 61% in eighteen months. Nobody has ever invited them.',
+   flow:['UrbanEdge','Maison Luxe'],
+   concept:{t:'The wardrobe that grew up with you',b:'For customers who started with us at their first job and are now buying for boardrooms. One line, five years apart, same shoulder.',voice:['voice: warm, not nostalgic','no discount language','Maison Luxe register','EN · HI · TA']}},
+  {id:'s3',n:'212,700',lab:'SpeedStyle buyers with repeat fit returns',val:'₹9.4 Cr',
+   p:'Three or more returns, all size-related, all still buying. High intent, badly served. A fit fix reaches them faster than a discount.',
+   flow:['SpeedStyle','Fit assistant'],
+   concept:{t:'We think we know your size now',b:'For customers who kept ordering despite the returns. Not an apology. An offer to get it right.',voice:['voice: direct, no apology','no discount language','SpeedStyle register','EN · HI']}},
+  {id:'s4',n:'56,800',lab:'lapsed after one purchase in 2024',val:'₹6.1 Cr',
+   p:'Single purchase, no return visit, still opening email. Bought in a category we have since expanded considerably.',
+   flow:['Lapsed','ThreadBasics'],
+   concept:{t:'The bit you did not see',b:'For customers who bought once and left before the range doubled. Show them what changed, not what they missed.',voice:['voice: matter of fact','no guilt framing','ThreadBasics register','EN · HI · TA · BN']}}
+];
+
+const variantSets = {
+  s1:[['Email','header, 3 crops','s-app','linear-gradient(120deg,#39544A,#6B8E7D)'],['Instagram','1:1 + 9:16','s-app','linear-gradient(120deg,#233B33,#557C6C)'],['App push','2 lengths','s-rev','linear-gradient(120deg,#6B8E7D,#A9C2B4)'],['Landing page','hero + 4 blocks','s-hum','linear-gradient(120deg,#39544A,#93B0A3)']],
+  s2:[['Email','header, 3 crops','s-app','linear-gradient(120deg,#232629,#6A6F77)'],['Instagram','1:1 + 9:16','s-app','linear-gradient(120deg,#3A3D42,#8A8F97)'],['App push','2 lengths','s-rev','linear-gradient(120deg,#585C63,#A8ADB4)'],['Landing page','hero + 4 blocks','s-hum','linear-gradient(120deg,#232629,#585C63)']],
+  s3:[['App push','2 lengths','s-app','linear-gradient(120deg,#2C4A6B,#8FA8BF)'],['Email','header, 2 crops','s-app','linear-gradient(120deg,#22364D,#7B99B5)'],['SMS','1 length','s-rev','linear-gradient(120deg,#3D5F82,#C6D2DD)'],['Fit prompt','in-app card','s-hum','linear-gradient(120deg,#22364D,#4A6E92)']],
+  s4:[['Email','header, 3 crops','s-app','linear-gradient(120deg,#9A7A2E,#E0C177)'],['Instagram','1:1 + 9:16','s-rev','linear-gradient(120deg,#C9A44C,#F2E3BE)'],['SMS','1 length','s-app','linear-gradient(120deg,#9A7A2E,#C9A44C)'],['Landing page','hero + 3 blocks','s-hum','linear-gradient(120deg,#C9A44C,#E0C177)']]
+};
+
+const feedSets = {
+  trend:['Runway feeds <b>41 shows</b>','Social listening <b>live</b>','Competitor drops <b>1,284 SKUs</b>','Regional search <b>updated 12m ago</b>'],
+  demand:['POS <b>204 stores</b>','E-commerce <b>live</b>','Weather <b>7-day, 38 clusters</b>','Trend Radar <b>6 active signals</b>','Loyalty <b>18.2M profiles</b>'],
+  brand:['Loyalty <b>18.2M profiles</b>','Cross-brand graph <b>rebuilt 04:00</b>','Campaign results <b>live</b>','Consent registry <b>DPDP compliant</b>']
+};
+
+const briefs = {
+  trend:{
+    lead:'Designers currently spend <b>about three weeks per collection</b> reading trend reports, scanning competitor drops and pulling old sales data before the creative work even starts. This surface does that reading for them and hands over what it found.',
+    cols:[
+      {h:'WHO IT IS FOR',p:'1,500 people in Design &amp; Creative. The most willing function in the company: willingness 4.1 out of 5, fear of AI 2.2.'},
+      {h:'WHAT STAYS HUMAN',p:'Everything downstream of this screen. Research is assembled; taste, direction and the final call on a collection are untouched.'},
+      {h:'WHAT IT MOVES',fig:'14 → 8 weeks',p:'Trend to store. Roughly 2.5 weeks of that comes from here, the rest from parallel approvals.'}
+    ],
+    try:['Tap any <b>trend card</b> to open its evidence','Compare a <b>rising</b> signal against <b>terracotta knitwear</b>, which is fading','Read the guardrail under the buttons: sketch first, always']},
+  demand:{
+    lead:'Planning runs on spreadsheets and last year\'s sales, so the forecast is only <b>62% accurate</b> and a quarter of everything made goes unsold. This surface adds the signals the company already has but never used, and explains every recommendation in plain language.',
+    cols:[
+      {h:'WHO IT IS FOR',p:'1,200 planners, becoming Demand Strategists. Small team, largest single value pool in the business.'},
+      {h:'WHY IT EXPLAINS ITSELF',p:'Planners override black boxes. A forecast that shows its reasoning gets acted on, and every override is logged and reviewed.'},
+      {h:'WHAT IT MOVES',fig:'₹120 Cr',p:'Markdown recovery a year, from forecast accuracy moving 62% to 74%.'}
+    ],
+    try:['Tap any <b>product</b> to open the reasoning behind its forecast','<b>Accept</b> or <b>Override</b> an alert, both are logged','Watch the open counter fall as you clear the queue']},
+  store:{
+    lead:'Store associates spend <b>55% of the day</b> on stock lookups, transfers, billing and admin rather than customers. This surface removes that work and then points the freed time at the thing only a person can do.',
+    cols:[
+      {h:'WHO IT IS FOR',p:'10,000 store staff. Fear of displacement 4.3 out of 5, digital skill 2.2, average tenure 1.7 years. The design is built around those three numbers.'},
+      {h:'WHY IT LOOKS SIMPLER',p:'Voice first, four elements per screen, no charts and no acronyms. Nothing in the tool measures the individual for the first twelve months.'},
+      {h:'WHAT IT MOVES',fig:'+60 hours',p:'Customer-facing time per store per day, without hiring anyone. Engagement per associate rises 47%.'}
+    ],
+    try:['Switch between <b>Find stock</b>, <b>Customer</b> and <b>Log a fit</b>','On Customer, read the prompt at the top: that is online-to-offline','On a phone this screen drops its frame and becomes the real app']},
+  brand:{
+    lead:'Marketers spend their week consolidating data and building segments by hand, then have little time left to create anything. This surface automates the analysis and then does the part nobody talks about: it <b>finds the audiences nobody thought to look for</b>.',
+    cols:[
+      {h:'WHO IT IS FOR',p:'2,500 in Marketing &amp; CX. Highest willingness in the company at 4.2, lowest fear at 2.5. The cohort that proves the programme works.'},
+      {h:'THE UNUSED ASSET',p:'Eighteen million customers across five brands spanning value to luxury, and today the company never moves anyone between them.'},
+      {h:'WHAT IT MOVES',fig:'₹30 Cr',p:'Cross-brand engagement, plus campaign cycles from six weeks to two.'}
+    ],
+    try:['Tap any <b>audience</b> to rebuild the concept and its variants','The concept is tagged <b>written by a person</b>. The variants are not.','Press <b>Generate variants</b> to see the count change']}
+};
+
+const meta = {
+  trend:{t:'Trend Radar',p:'Aarav S. · Designer, SpeedStyle',i:'A',c:'SS26 · WEEK 32'},
+  demand:{t:'Demand Sense',p:'Nikhil R. · Demand Strategist',i:'N',c:'WEEK 32 · NORTH CLUSTER'},
+  store:{t:'Store Copilot',p:'Meera J. · Client Advisor, Store 042',i:'M',c:'SHIFT 09:00 – 18:00'},
+  brand:{t:'Brand Studio',p:'Sana K. · Personalisation Strategist',i:'S',c:'ALWAYS-ON · 6 LIVE TESTS'}
+};
+
+/* ============ RENDER ============ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let notesOn=true;
+
+function sparkPath(d,w,h){
+  const mx=Math.max(...d),mn=Math.min(...d),r=(mx-mn)||1;
+  return d.map((v,i)=>`${i?'L':'M'}${(i/(d.length-1)*w).toFixed(1)} ${(h-((v-mn)/r)*h).toFixed(1)}`).join(' ');
+}
+const velColor={rising:'#5FBF92',peaking:'#F0B846',fading:'#E08578'};
+
+function renderTrends(){
+  $('#trGrid').innerHTML = trends.map(t=>`
+    <button class="tcard${t.id==='t1'?' on':''}" data-t="${t.id}">
+      <div class="sw" style="background:${t.sw}"></div>
+      <h3>${t.name}</h3>
+      <div class="vel"><span class="veltag ${t.vel}">${t.vel.toUpperCase()}</span><span class="velnum">${t.mom}</span></div>
+      <svg class="spark" width="100%" height="26" viewBox="0 0 190 26" preserveAspectRatio="none" aria-hidden="true">
+        <path d="${sparkPath(t.spark,190,24)}" fill="none" stroke="${velColor[t.vel]}" stroke-width="1.6"/>
+      </svg>
+      <div class="srcs">${t.src.map(s=>`<span class="src">${s}</span>`).join('')}</div>
+    </button>`).join('');
+  $$('.tcard').forEach(b=>b.onclick=()=>{
+    $$('.tcard').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); renderTrendSide(b.dataset.t);
+    if(isPhone()) openSheet();
+  });
+}
+const isPhone=()=>window.matchMedia('(max-width:760px)').matches;
+function openSheet(){ $('#trSide').classList.add('open'); $('#scrim').classList.add('on'); document.body.style.overflow='hidden'; }
+function closeSheet(){ $('#trSide').classList.remove('open'); $('#scrim').classList.remove('on'); document.body.style.overflow=''; }
+
+function renderTrendSide(id){
+  const t=trends.find(x=>x.id===id);
+  $('#trSide').innerHTML=`
+    <button class="sheetclose" aria-label="Close">×</button>
+    <div class="lab">SELECTED SIGNAL</div>
+    <h2>${t.name}</h2>
+    <div class="sub">${t.rel}</div>
+    <div class="metrics">
+      <div class="metric"><b>${t.mom}</b><span>MOMENTUM, 30 DAY</span></div>
+      <div class="metric"><b>${t.vel}</b><span>${t.peak.toUpperCase()}</span></div>
+    </div>
+    <div class="lab">COLOUR DIRECTION</div>
+    <div class="palette">${t.pal.map(c=>`<div style="background:${c}"></div>`).join('')}</div>
+    <div class="lab">EVIDENCE</div>
+    ${t.ev.map(e=>`<div class="evrow"><span>${e[0]}</span><b>${e[1]}</b></div><div class="barwrap"><i style="width:${e[2]}%"></i></div>`).join('')}
+    <div class="evrow" style="border:none;margin-top:14px"><span>In our range</span><b>${t.linked.split(' ')[0]}</b></div>
+    <div class="sub" style="margin-bottom:0">${t.linked}</div>
+    <button class="cta">Build a moodboard</button>
+    <button class="cta ghost">Open sketch in Studio</button>
+    <div class="guard">Sketch to tech pack, not prompt to product. Nothing is generated unless a designer has drawn it first.</div>`;
+  $('#trSide .sheetclose').onclick=closeSheet;
+}
+
+function renderSkus(){
+  $('#skuBody').innerHTML = skus.map((s,i)=>`
+    <tr class="expandable" data-i="${i}">
+      <td><div style="font-weight:500">${s.n}</div><div class="sku">${s.id}</div></td>
+      <td class="num" data-label="PLAN">${s.plan}</td>
+      <td class="num" data-label="FORECAST" style="font-weight:600">${s.fc}</td>
+      <td class="num ${s.vc}" data-label="VARIANCE">${s.v}</td>
+      <td class="num" data-label="CONFIDENCE"><span class="conf"><span class="confbar"><i style="width:${s.c}%"></i></span>${s.c}%</span></td>
+      <td style="text-align:right"><span class="pill ${s.act[1]}">${s.act[0]}</span></td>
+    </tr>
+    <tr class="reason" data-r="${i}" style="display:none"><td colspan="6"><div class="reasonbox"><b>Why:</b> ${s.why}</div></td></tr>`).join('');
+  $$('tr.expandable').forEach(r=>r.onclick=()=>{
+    const t=$(`tr.reason[data-r="${r.dataset.i}"]`);
+    t.style.display = t.style.display==='none' ? 'table-row' : 'none';
+  });
+}
+
+function renderWarnings(){
+  $('#warnFeed').innerHTML = warnings.map((w,i)=>`
+    <div class="warn" data-w="${i}">
+      <div class="wtop"><span class="wsev ${w.cls}">${w.sev}</span><span class="wtime">${w.time}</span></div>
+      <h4>${w.t}</h4>
+      <div class="why">${w.why}</div>
+      <div class="wact" id="wa${i}">
+        <button class="wbtn acc">Accept</button>
+        <button class="wbtn ov">Override</button>
+        <span class="wconf">${w.conf}</span>
+      </div>
+    </div>`).join('');
+  let open=warnings.length;
+  $$('.warn').forEach((el,i)=>{
+    el.querySelectorAll('.wbtn').forEach(b=>b.onclick=()=>{
+      const acted = b.classList.contains('acc') ? 'Accepted, logged' : 'Overridden, reason logged';
+      $('#wa'+i).innerHTML = `<span class="wstate">✓ ${acted}</span>`;
+      el.classList.add('done');
+      open--; $('#warnCount').textContent = open+' open';
+    });
+  });
+}
+
+const scScreens = {
+  stock:`
+    <div class="ask"><span>“Do we have this in a 32?”</span><div class="mic"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.5"><rect x="5.5" y="1.5" width="5" height="8" rx="2.5"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5v2"/></svg></div></div>
+    <div class="qbtns"><button class="qb on" data-s="stock">Find stock</button><button class="qb" data-s="cust">Customer</button><button class="qb" data-s="fit">Log a fit</button></div>
+    <div class="ans">
+      <div class="ansTop"><div class="big">Yes, 3 left</div><div class="sm">Cropped utility jacket, washed indigo · size 32</div></div>
+      <div class="sizes">
+        <div class="sz none">28<small>0</small></div><div class="sz none">30<small>0</small></div>
+        <div class="sz has">32<small>3</small></div><div class="sz has">34<small>7</small></div>
+        <div class="sz has">36<small>4</small></div><div class="sz none">38<small>0</small></div>
+      </div>
+      <div class="near">
+        <div class="nrow"><b>Sizes 28 and 30 nearby</b></div>
+        <div class="nrow">DLF CyberHub<span class="dist">2.4 km</span></div>
+        <div class="nrow">Ambience Vasant Kunj<span class="dist">11 km</span></div>
+      </div>
+    </div>
+    <button class="bigbtn">Request a transfer</button>
+    <button class="bigbtn alt">Order it for the customer</button>`,
+  cust:`
+    <div class="ask"><span>“Who just walked in?”</span><div class="mic"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.5"><rect x="5.5" y="1.5" width="5" height="8" rx="2.5"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5v2"/></svg></div></div>
+    <div class="qbtns"><button class="qb" data-s="stock">Find stock</button><button class="qb on" data-s="cust">Customer</button><button class="qb" data-s="fit">Log a fit</button></div>
+    <div class="hint"><b>WORTH MENTIONING</b>Priya looked at the washed indigo jacket on the app on Tuesday and did not buy. It is here in her size.</div>
+    <div class="custcard">
+      <div class="custtop"><div class="av">PM</div><div><b>Priya M.</b><small>Loyalty member since 2021</small></div><span class="consent">SHARING ON</span></div>
+      <div class="crow"><span>Usual size, tops</span><b>M · 34</b></div>
+      <div class="crow"><span>Usual size, denim</span><b>28 · runs small</b></div>
+      <div class="crow"><span>Last visit</span><b>6 weeks ago</b></div>
+      <div class="crow"><span>Brands bought</span><b>UrbanEdge, EcoWeave</b></div>
+      <div class="crow"><span>Never returned</span><b>9 of 11 orders kept</b></div>
+    </div>
+    <button class="bigbtn">Show the jacket in her size</button>
+    <button class="bigbtn ghost">See her saved items</button>`,
+  fit:`
+    <div class="ask"><span>“Log what fitted”</span><div class="mic"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.5"><rect x="5.5" y="1.5" width="5" height="8" rx="2.5"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5v2"/></svg></div></div>
+    <div class="qbtns"><button class="qb" data-s="stock">Find stock</button><button class="qb" data-s="cust">Customer</button><button class="qb on" data-s="fit">Log a fit</button></div>
+    <div class="hint"><b>WHY THIS MATTERS</b>What you log here is what the website recommends to her next time. Four in ten online orders currently arrive in the wrong size.</div>
+    <div class="ans">
+      <div class="ansTop" style="background:var(--bone)"><div class="big" style="color:var(--ink)">Which size fitted?</div><div class="sm">Cropped utility jacket · Priya M.</div></div>
+      <div class="sizes">
+        <div class="sz">30</div><div class="sz has">32</div><div class="sz">34</div><div class="sz">36</div>
+      </div>
+      <div class="near"><div class="nrow"><b>How did it sit?</b></div></div>
+      <div class="sizes" style="padding-top:0">
+        <div class="qb">Tight</div><div class="qb on">Right</div><div class="qb">Loose</div>
+      </div>
+    </div>
+    <button class="bigbtn">Save fit</button>
+    <p style="font-size:11.5px;color:var(--mist);text-align:center;line-height:1.6">Nothing here is tracked against you. Fit data is linked to the product, not to the person who logged it.</p>`
+};
+function renderStore(s){
+  $('#scBody').innerHTML = scScreens[s];
+  $$('#scBody .qb[data-s]').forEach(b=>b.onclick=()=>renderStore(b.dataset.s));
+}
+
+function renderSegs(){
+  $('#segList').innerHTML = segments.map((s,i)=>`
+    <button class="seg${i===1?' on':''}" data-s="${s.id}">
+      <div class="segtop"><span class="segn">${s.n}</span><span class="segval">${s.val} opportunity</span></div>
+      <div style="font-size:12.5px;font-weight:600;margin-bottom:6px">${s.lab}</div>
+      <p>${s.p}</p>
+      <div class="flow"><span class="fb">${s.flow[0]}</span><span class="arrow">→</span><span class="fb">${s.flow[1]}</span></div>
+    </button>`).join('');
+  $$('.seg').forEach(b=>b.onclick=()=>{
+    $$('.seg').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on'); loadSeg(b.dataset.s);
+  });
+}
+function loadSeg(id){
+  const s=segments.find(x=>x.id===id);
+  $('#cTitle').textContent=s.concept.t;
+  $('#cBody').textContent=s.concept.b;
+  $('.voice').innerHTML=s.concept.voice.map(v=>`<span class="vt">${v}</span>`).join('');
+  renderVariants(id);
+}
+function renderVariants(id){
+  $('#vGrid').innerHTML = variantSets[id].map(v=>`
+    <div class="vcard">
+      <div class="vprev" style="background:${v[3]}"><div class="ov">${$('#cTitle').textContent.split(' ').slice(0,3).join(' ')}</div></div>
+      <div class="vmeta"><div class="ch">${v[0]}</div><div class="dt">${v[1]}</div><span class="vstat ${v[2]}">${v[2]==='s-app'?'READY':v[2]==='s-rev'?'NEEDS REVIEW':'HUMAN ONLY'}</span></div>
+    </div>`).join('');
+}
+$('#genBtn').onclick=function(){
+  this.textContent='Generating…';
+  setTimeout(()=>{ this.textContent='Regenerate';
+    $('#genTitle').textContent='38 executions from one concept';
+    $('#genSub').textContent='Regenerated 04s ago · brand voice locked · 2 held for human review';
+  },700);
+};
+
+/* ============ NAV ============ */
+function show(v){
+  $$('.view').forEach(x=>x.classList.remove('on'));
+  $('#v-'+v).classList.add('on');
+  $$('#nav button, #tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  closeSheet();
+  const m=meta[v];
+  $('#tt').textContent=m.t; $('#personaTxt').textContent=m.p;
+  $('#persona i').textContent=m.i; $('#chip').textContent=m.c;
+  const dark = v==='trend';
+  $('#topbar').classList.toggle('dark',dark);
+  $('#feeds').classList.toggle('dark',dark);
+  const br=briefs[v];
+  $('#brief').className='brief'+(dark?' dark':'')+(notesOn?'':' off');
+  $('#brief').innerHTML=`
+    <div>
+      <div class="brieflab">WHAT THIS SCREEN IS FOR</div>
+      <div class="briefmain">${br.lead}</div>
+    </div>
+    <button class="briefmore" id="briefMore">More on this screen
+      <svg width="9" height="6" viewBox="0 0 9 6" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1.2L4.5 4.6L8 1.2"/></svg></button>
+    <div class="briefcols">${br.cols.map(c=>`
+      <div class="bcol"><div class="h">${c.h}</div>${c.fig?`<span class="fig">${c.fig}</span>`:''}<p>${c.p}</p></div>`).join('')}
+    </div>
+    <div class="try"><span class="tl">TRY IT</span>${br.try.map((s,i)=>`<span class="tstep"><i>${i+1}</i>${s}</span>`).join('')}</div>`;
+  $('#briefMore').onclick=()=>$('#brief').classList.toggle('more');
+  const f=feedSets[v];
+  if(f){ $('#feeds').style.display='flex'; $('#feeds').innerHTML=f.map(x=>`<div class="feed"><i class="dot"></i>${x}</div>`).join(''); }
+  else { $('#feeds').style.display='none'; }
+  $('#main').scrollTop=0;
+}
+$$('#nav button, #tabbar button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+$('#scrim').onclick=closeSheet;
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
+window.addEventListener('resize',()=>{ if(!isPhone()) closeSheet(); });
+$('#notesBtn').onclick=function(){
+  notesOn=!notesOn;
+  $('#brief').classList.toggle('off',!notesOn);
+  this.classList.toggle('off',!notesOn);
+  this.lastChild.textContent = notesOn?'Notes for reviewers':'Notes hidden';
+};
+
+/* ============ INIT ============ */
+renderTrends(); renderTrendSide('t1'); renderSkus(); renderWarnings();
+renderStore('stock'); renderSegs(); loadSeg('s2'); show('trend');
+$$('.fbtn').forEach(b=>b.onclick=()=>{$$('.fbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+</script>
+</body>
+</html>
